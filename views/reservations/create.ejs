@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<h2>Crear reserva</h2>
+<% if (error) { %>
+  <div class="alert alert-danger"><%= error %></div>
+<% } %>
+<form action="/reservations" method="POST">
+  <div class="mb-3">
+    <label>Usuario</label>
+    <select name="user" class="form-select" required>
+      <% users.forEach(u=>{ %>
+        <option value="<%= u._id %>" <%= data.user==u._id ? 'selected':'' %>><%= u.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  
+  <div class="mb-3">
+    <label>Inicio</label>
+    <input type="datetime-local" name="start" class="form-control" value="<%= data.start || '' %>" required>
+  </div>
+  <div class="mb-3">
+    <label>Fin</label>
+    <input type="datetime-local" name="end" class="form-control" value="<%= data.end || '' %>" required>
+  </div>
+  <div class="mb-3">
+    <label>Notas</label>
+    <textarea name="notes" class="form-control"><%= data.notes || '' %></textarea>
+  </div>
+  <button class="btn btn-primary">Crear</button>
+  <a class="btn btn-secondary" href="/reservations">Cancelar</a>
+</form>
+<%- include('../partials/footer') %>

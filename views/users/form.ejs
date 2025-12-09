@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="color: #6200ea;">
+        <%= action === 'create' ? ' Nuevo Usuario' : ' Editar Usuario' %>
+    </h2>
+
+    <form method="POST" action="<%= action === 'create' ? '/users/create' : '/users/' + user._id + '/edit' %>">
+        
+        <div class="mb-3">
+            <label class="form-label">Nombre Completo *</label>
+            <input type="text" name="name" class="form-control" 
+                   value="<%= user.name || '' %>" required>
+        </div>
+
+        <% if (action === 'create') { %>
+        <div class="mb-3">
+            <label class="form-label">Usuario *</label>
+            <input type="text" name="username" class="form-control" 
+                   value="<%= user.username || '' %>" required>
+        </div>
+        <% } else { %>
+        <div class="mb-3">
+            <label class="form-label">Usuario</label>
+            <input type="text" class="form-control" value="<%= user.username %>" disabled>
+            <small class="text-muted">El usuario no se puede modificar</small>
+        </div>
+        <% } %>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" 
+                   value="<%= user.email || '' %>">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" name="phone" class="form-control" 
+                   value="<%= user.phone || '' %>">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                <%= action === 'create' ? 'Contraseña *' : 'Nueva Contraseña (opcional)' %>
+            </label>
+            <input type="password" name="password" class="form-control" 
+                   <%= action === 'create' ? 'required' : '' %>
+                   placeholder="<%= action === 'edit' ? 'Dejar en blanco para no cambiar' : '' %>">
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1">
+                <%= action === 'create' ? ' Crear Usuario' : ' Guardar Cambios' %>
+            </button>
+            <a href="/users" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

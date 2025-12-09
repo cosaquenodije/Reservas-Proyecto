@@ -1,0 +1,69 @@
+<nav style="background: #6200ea; color: white; padding: 15px; display: flex; align-items: center; justify-content: space-between;">
+    <div style="display: flex; align-items: center;">
+        <span style="font-size:30px; cursor:pointer; margin-right: 20px;" onclick="openNav()">&#9776;</span>
+        <img src="/images/logoSoyUt.png" alt="Logo" style="height: 40px; margin-right: 15px;">
+        <span style="font-size: 20px; font-weight: bold;">ReservasPro</span>
+    </div>
+</nav>
+
+<div id="mySidenav" class="sidenav">
+    
+    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+
+    <% if (currentUser) { %>
+        
+        <div class="drawer-header">
+            <% if (currentUser.profilePhoto) { %>
+                <img src="/uploads/profiles/<%= currentUser.profilePhoto %>" class="avatar" alt="Avatar">
+            <% } else { %>
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="avatar" alt="Avatar">
+            <% } %>
+            
+            <div class="user-info">
+                <span class="user-name"><%= currentUser.name || 'Usuario' %></span>
+                <span class="user-email"><%= currentUser.email || currentUser.username %></span>
+            </div>
+        </div>
+
+    <% } else { %>
+
+        <div class="drawer-header guest">
+            <div class="user-info">
+                <span class="user-name">Bienvenido</span>
+                <a href="/login" style="color: white; text-decoration: underline;">Iniciar Sesión</a>
+            </div>
+        </div>
+
+    <% } %>
+
+    <div class="menu-links">
+        <% if (currentUser) { %>
+            <a href="/profile"> Mi Perfil</a>
+            
+            <% if (currentUser.role === 'admin') { %>
+                <div class="divider"></div>
+                <a href="/products"> Gestionar Productos</a>
+                <a href="/loans/admin/active"> Préstamos Activos</a>
+                <a href="/users"> Gestionar Usuarios</a>
+            <% } else { %>
+                <div class="divider"></div>
+                <a href="/loans/available"> Productos Disponibles</a>
+                <a href="/loans/my-loans"> Mis Préstamos</a>
+                <a href="/loans/my-history"> Mi Historial</a>
+            <% } %>
+
+            <div class="divider"></div>
+            <a href="/logout" style="color: #ff5252;"> Cerrar Sesión</a>
+        <% } %>
+    </div>
+</div>
+
+<script>
+    function openNav() {
+        document.getElementById("mySidenav").style.width = "280px";
+    }
+
+    function closeNav() {
+        document.getElementById("mySidenav").style.width = "0";
+    }
+</script>

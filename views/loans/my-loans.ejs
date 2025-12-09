@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+
+<h2 style="color: #6200ea; margin-bottom: 30px;"> Mis Préstamos Activos</h2>
+
+<% if (loans.length === 0) { %>
+  <div class="alert alert-info text-center">
+    No tienes préstamos activos actualmente. 
+    <a href="/loans/available">Ver productos disponibles</a>
+  </div>
+<% } else { %>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Fecha de Préstamo</th>
+          <th>Notas</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% loans.forEach(loan => { %>
+          <tr>
+            <td>
+              <strong><%= loan.product.name %></strong><br>
+              <small class="text-muted"><%= loan.product.category || 'General' %></small>
+            </td>
+            <td>
+              <span class="badge badge-active"><%= loan.quantity %></span>
+            </td>
+            <td>
+              <%= new Date(loan.loanDate).toLocaleDateString('es-MX', { 
+                year: 'numeric', month: 'long', day: 'numeric' 
+              }) %>
+            </td>
+            <td>
+              <%= loan.notes || '-' %>
+            </td>
+            <td>
+              <span class="badge badge-active">Activo</span>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-warning mt-3">
+    <strong> Importante:</strong> Debes devolver los productos al almacén cuando termines de usarlos.
+  </div>
+
+<% } %>
+
+<div class="mt-4">
+  <a href="/loans/my-history" class="btn btn-secondary"> Ver Historial Completo</a>
+  <a href="/loans/available" class="btn btn-primary"> Solicitar Más Préstamos</a>
+</div>
+
+<%- include('../partials/footer') %>

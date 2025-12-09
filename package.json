@@ -1,0 +1,27 @@
+{
+  "name": "reservaspro",
+  "version": "2.0.0",
+  "description": "Sistema completo de gestión de préstamos de almacén",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "init-admin": "node init-admin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-flash": "^0.1.1",
+    "dotenv": "^16.0.0",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "express-session": "^1.18.2",
+    "method-override": "^3.0.0",
+    "mongoose": "^7.0.0",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.0"
+  },
+  "author": "Universidad Tecnológica",
+  "license": "ISC"
+}

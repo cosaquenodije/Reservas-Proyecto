@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="color: #6200ea; margin-bottom: 30px;">Mi Perfil</h2>
+
+    <div class="profile-photo-container">
+        <% if (user.profilePhoto) { %>
+            <img src="/uploads/profiles/<%= user.profilePhoto %>" class="profile-photo-preview" alt="Foto de perfil">
+            <form method="POST" action="/profile/delete-photo" style="display: inline;">
+                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar foto de perfil?')">
+                    Eliminar Foto
+                </button>
+            </form>
+        <% } else { %>
+            <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="profile-photo-preview" alt="Sin foto">
+            <p style="color: #666;">Sin foto de perfil</p>
+        <% } %>
+    </div>
+
+    <form method="POST" action="/profile/update" enctype="multipart/form-data">
+        
+        <div class="mb-3">
+            <label class="form-label">Nombre Completo</label>
+            <input type="text" name="name" class="form-control" value="<%= user.name %>" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Usuario</label>
+            <input type="text" class="form-control" value="<%= user.username %>" disabled>
+            <small class="text-muted">El usuario no se puede modificar</small>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" value="<%= user.email || '' %>">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" name="phone" class="form-control" value="<%= user.phone || '' %>">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"> Cambiar Foto de Perfil</label>
+            <input type="file" name="profilePhoto" class="form-control" accept="image/*">
+            <small class="text-muted">Formatos permitidos: JPG, PNG, GIF (máx. 5MB)</small>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nueva Contraseña (opcional)</label>
+            <input type="password" name="password" class="form-control" placeholder="Dejar en blanco para no cambiar">
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1">Guardar Cambios</button>
+            <a href="/loans/available" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

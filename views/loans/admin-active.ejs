@@ -1,0 +1,103 @@
+<%- include('../partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2> Préstamos Activos - Panel del Almacenista</h2>
+</div>
+
+<!-- Buscador -->
+<div class="card mb-4">
+  <div class="card-body">
+    <form method="GET" action="/loans/admin/search">
+      <div class="row">
+        <div class="col-md-9">
+          <input type="text" name="username" class="form-control" 
+                 placeholder=" Buscar por nombre de usuario..." 
+                 value="<%= typeof searchTerm !== 'undefined' ? searchTerm : '' %>">
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-primary w-100">Buscar</button>
+        </div>
+      </div>
+    </form>
+    <% if (typeof searchTerm !== 'undefined' && searchTerm) { %>
+      <div class="mt-2">
+        <small>Mostrando resultados para: <strong>"<%= searchTerm %>"</strong></small>
+        <a href="/loans/admin/active" class="btn btn-sm btn-secondary ms-2">Limpiar búsqueda</a>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<% if (loans.length === 0) { %>
+  <div class="alert alert-info text-center">
+    <% if (typeof searchTerm !== 'undefined' && searchTerm) { %>
+      No se encontraron préstamos activos para "<%= searchTerm %>"
+    <% } else { %>
+      No hay préstamos activos en este momento
+    <% } %>
+  </div>
+<% } else { %>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Fecha Préstamo</th>
+          <th>Notas</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% loans.forEach(loan => { %>
+          <tr>
+            <td>
+              <strong><%= loan.user.name %></strong><br>
+              <small class="text-muted">@<%= loan.user.username %></small><br>
+              <% if (loan.user.email) { %>
+                <small class="text-muted">📧 <%= loan.user.email %></small>
+              <% } %>
+            </td>
+            <td>
+              <strong><%= loan.product.name %></strong><br>
+              <small class="text-muted"><%= loan.product.category || 'General' %></small>
+            </td>
+            <td>
+              <span class="badge badge-active"><%= loan.quantity %></span>
+            </td>
+            <td>
+              <%= new Date(loan.loanDate).toLocaleDateString('es-MX', { 
+                year: 'numeric', month: 'short', day: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+              }) %>
+            </td>
+            <td>
+              <%= loan.notes || '-' %>
+            </td>
+            <td>
+              <form method="POST" action="/loans/admin/<%= loan._id %>/return" 
+                    onsubmit="return confirm('¿Marcar préstamo como devuelto?')">
+                <button type="submit" class="btn btn-sm btn-success">
+                   Marcar Devuelto
+                </button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-secondary mt-3">
+    <strong>Total de préstamos activos:</strong> <%= loans.length %>
+  </div>
+
+<% } %>
+
+<div class="mt-4">
+  <a href="/products" class="btn btn-secondary">⬅️ Volver a Productos</a>
+</div>
+
+<%- include('../partials/footer') %>
